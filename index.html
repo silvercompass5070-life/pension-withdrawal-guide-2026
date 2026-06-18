@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026 연금 인출 가이드 | 노후나침반</title>
+<style>
+  :root {
+    --bg: #0d0f0e;
+    --bg2: #141714;
+    --bg3: #1c1f1c;
+    --card: #1a1d1a;
+    --border: #2a2f2a;
+    --accent: #a8e63d;
+    --accent2: #7bc422;
+    --accent3: #c8f060;
+    --warn: #e85d3a;
+    --warn2: #ff7b5e;
+    --gold: #f5c842;
+    --text: #e8ede8;
+    --text2: #a8b5a8;
+    --text3: #6b796b;
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--bg2);
+    border-bottom: 1px solid var(--border);
+    padding: 20px 20px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .header-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .logo-badge {
+    background: var(--accent);
+    color: #0d0f0e;
+    font-weight: 800;
+    font-size: 11px;
+    padding: 4px 9px;
+    border-radius: 20px;
+    letter-spacing: 0.03em;
+  }
+  header h1 {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  header p {
+    font-size: 12px;
+    color: var(--text2);
+    margin-left: auto;
+    white-space: nowrap;
+  }
+
+  /* ── TABS ── */
+  .tabs {
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    background: none;
+    border: none;
+    color: var(--text3);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 10px 14px;
+    cursor: pointer;
+    white-space: nowrap;
+    border-bottom: 3px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+    font-family: inherit;
+  }
+  .tab-btn.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+  .tab-btn:hover { color: var(--text); }
+
+  /* ── CONTENT ── */
+  .content {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 24px 16px 60px;
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 14px;
+  }
+  .card-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card-title .icon { font-size: 16px; }
+
+  /* ── SECTION HEADER ── */
+  .section-head {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 6px;
+    line-height: 1.3;
+  }
+  .section-sub {
+    font-size: 13px;
+    color: var(--text2);
+    margin-bottom: 20px;
+  }
+
+  /* ── HIGHLIGHT BOX ── */
+  .highlight {
+    background: linear-gradient(135deg, #1a2510 0%, #141f0e 100%);
+    border: 1px solid var(--accent2);
+    border-radius: var(--radius);
+    padding: 18px;
+    margin-bottom: 14px;
+  }
+  .highlight .big-num {
+    font-size: 36px;
+    font-weight: 900;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .highlight .num-label {
+    font-size: 13px;
+    color: var(--text2);
+    margin-top: 4px;
+  }
+
+  /* ── FLOW STEPS ── */
+  .flow {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-bottom: 14px;
+  }
+  .flow-item {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    position: relative;
+  }
+  .flow-item:not(:last-child) .flow-line {
+    position: absolute;
+    left: 18px;
+    top: 40px;
+    bottom: -18px;
+    width: 2px;
+    background: var(--border);
+  }
+  .flow-num {
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #0d0f0e;
+    font-weight: 900;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+  }
+  .flow-num.warn { background: var(--warn); color: #fff; }
+  .flow-body {
+    flex: 1;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    margin-bottom: 18px;
+  }
+  .flow-body h3 {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    color: var(--text);
+  }
+  .flow-body p {
+    font-size: 13px;
+    color: var(--text2);
+  }
+  .flow-body .tax-tag {
+    display: inline-block;
+    background: #0d2200;
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 20px;
+    margin-top: 6px;
+  }
+  .flow-body .tax-tag.orange {
+    background: #2a1000;
+    color: var(--warn2);
+  }
+
+  /* ── COMPARE TABLE ── */
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin-bottom: 14px;
+  }
+  .compare-table th {
+    background: var(--bg3);
+    color: var(--text2);
+    font-weight: 600;
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  .compare-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .compare-table tr:last-child td { border-bottom: none; }
+  .compare-table .em { color: var(--accent); font-weight: 700; }
+  .compare-table .warn-text { color: var(--warn2); font-weight: 700; }
+
+  /* ── AGE RATE ── */
+  .age-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .age-card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    text-align: center;
+  }
+  .age-card .rate {
+    font-size: 26px;
+    font-weight: 900;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .age-card .age-range {
+    font-size: 11px;
+    color: var(--text2);
+    margin-top: 6px;
+  }
+  .age-card .period {
+    font-size: 12px;
+    color: var(--text3);
+    margin-top: 4px;
+  }
+
+  /* ── WARN BOX ── */
+  .warn-box {
+    background: #1a0f0a;
+    border: 1px solid var(--warn);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    margin-bottom: 14px;
+  }
+  .warn-box .warn-title {
+    color: var(--warn2);
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .warn-box p, .warn-box li {
+    font-size: 13px;
+    color: #d0a090;
+  }
+  .warn-box ul { padding-left: 16px; }
+  .warn-box li { margin-bottom: 4px; }
+
+  /* ── INFO ROW ── */
+  .info-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .info-box {
+    flex: 1;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 14px;
+  }
+  .info-box .label {
+    font-size: 11px;
+    color: var(--text3);
+    font-weight: 600;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .info-box .value {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  /* ── CALCULATOR ── */
+  .calc-group {
+    margin-bottom: 18px;
+  }
+  .calc-label {
+    font-size: 13px;
+    color: var(--text2);
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+  .calc-input {
+    width: 100%;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--text);
+    font-size: 15px;
+    font-family: inherit;
+    padding: 11px 14px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .calc-input:focus { border-color: var(--accent); }
+  .calc-select {
+    width: 100%;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--text);
+    font-size: 15px;
+    font-family: inherit;
+    padding: 11px 14px;
+    outline: none;
+    cursor: pointer;
+  }
+  .calc-select option { background: var(--bg2); }
+  .calc-btn {
+    width: 100%;
+    background: var(--accent);
+    color: #0d0f0e;
+    font-size: 15px;
+    font-weight: 800;
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 14px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background 0.2s, transform 0.1s;
+    margin-top: 4px;
+  }
+  .calc-btn:hover { background: var(--accent3); }
+  .calc-btn:active { transform: scale(0.98); }
+  .calc-result {
+    background: linear-gradient(135deg, #1a2510 0%, #141f0e 100%);
+    border: 1px solid var(--accent2);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-top: 16px;
+    display: none;
+  }
+  .calc-result.show { display: block; }
+  .result-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid #2a3a1a;
+    font-size: 14px;
+  }
+  .result-row:last-child { border-bottom: none; }
+  .result-row .r-label { color: var(--text2); }
+  .result-row .r-value { font-weight: 700; color: var(--text); }
+  .result-row .r-value.big { font-size: 18px; color: var(--accent); }
+  .result-row .r-value.warn { color: var(--warn2); }
+
+  /* ── CHECKLIST ── */
+  .checklist-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    cursor: pointer;
+    transition: border-color 0.2s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .checklist-item.checked {
+    border-color: var(--accent2);
+    background: #141f0e;
+  }
+  .check-box {
+    width: 22px;
+    height: 22px;
+    border: 2px solid var(--border);
+    border-radius: 6px;
+    flex-shrink: 0;
+    margin-top: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    font-size: 13px;
+    color: transparent;
+  }
+  .checklist-item.checked .check-box {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #0d0f0e;
+    font-weight: 900;
+  }
+  .check-text h4 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 3px;
+  }
+  .check-text p {
+    font-size: 12px;
+    color: var(--text2);
+  }
+  .checklist-item.checked .check-text h4 { color: var(--accent); }
+  .progress-wrap {
+    background: var(--bg3);
+    border-radius: 20px;
+    height: 8px;
+    margin-bottom: 6px;
+    overflow: hidden;
+  }
+  .progress-bar {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 20px;
+    transition: width 0.4s;
+  }
+  .progress-label {
+    font-size: 13px;
+    color: var(--text2);
+    margin-bottom: 16px;
+  }
+  .progress-label span { color: var(--accent); font-weight: 700; }
+
+  /* ── TAG ── */
+  .tag {
+    display: inline-block;
+    background: #1a2510;
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 20px;
+    border: 1px solid var(--accent2);
+    margin-bottom: 10px;
+  }
+  .tag.warn { background: #1a0f0a; color: var(--warn2); border-color: var(--warn); }
+  .tag.gold { background: #1a1500; color: var(--gold); border-color: var(--gold); }
+
+  /* ── PILL GRID ── */
+  .pill-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .pill-item {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+  }
+  .pill-item .p-label {
+    font-size: 11px;
+    color: var(--text3);
+    margin-bottom: 4px;
+  }
+  .pill-item .p-value {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .pill-item .p-value.accent { color: var(--accent); }
+  .pill-item .p-value.warn { color: var(--warn2); }
+
+  /* ── LINK BUTTONS ── */
+  .link-area {
+    display: flex;
+    gap: 10px;
+    margin-top: 28px;
+    flex-wrap: wrap;
+  }
+  .link-btn {
+    flex: 1;
+    min-width: 140px;
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 11px 16px;
+    border-radius: var(--radius-sm);
+    transition: opacity 0.2s;
+  }
+  .link-btn:hover { opacity: 0.85; }
+  .link-btn.yt { background: #c4302b; color: #fff; }
+  .link-btn.blog { background: #03c75a; color: #fff; }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 20px 16px;
+    font-size: 11px;
+    color: var(--text3);
+    border-top: 1px solid var(--border);
+    margin-top: 10px;
+  }
+
+  @media (max-width: 480px) {
+    .age-grid { grid-template-columns: repeat(3, 1fr); }
+    .pill-grid { grid-template-columns: 1fr; }
+    .info-row { flex-direction: column; }
+    .section-head { font-size: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <span class="logo-badge">노후나침반</span>
+    <h1>2026 연금 인출 가이드</h1>
+    <p style="font-size:11px;color:#6b796b;margin-left:auto">투자의 끝은 '지키는 인출'</p>
+  </div>
+  <nav class="tabs">
+    <button class="tab-btn active" onclick="switchTab('summary',this)">📌 핵심 요약</button>
+    <button class="tab-btn" onclick="switchTab('compare',this)">📊 재원 비교</button>
+    <button class="tab-btn" onclick="switchTab('tax',this)">💰 절세 전략</button>
+    <button class="tab-btn" onclick="switchTab('calc',this)">🧮 세금 계산기</button>
+    <button class="tab-btn" onclick="switchTab('warn',this)">⚠️ 주의 사항</button>
+    <button class="tab-btn" onclick="switchTab('checklist',this)">✅ 실천 체크</button>
+  </nav>
+</header>
+
+<div class="content">
+
+<!-- ① 핵심 요약 -->
+<div id="tab-summary" class="tab-panel active">
+  <div class="section-head">은퇴 설계의 완성은 '인출'입니다</div>
+  <div class="section-sub">2026년, 연금 수령의 판도가 바뀝니다. 세 가지 핵심 변화를 먼저 확인하세요.</div>
+
+  <div class="highlight" style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:18px">
+    <div style="text-align:center">
+      <div class="big-num">50%</div>
+      <div class="num-label">퇴직소득세 최대 감면<br>(21년 차 이상, 2026 신설)</div>
+    </div>
+    <div style="text-align:center;border-left:1px solid #2a3a1a;border-right:1px solid #2a3a1a">
+      <div class="big-num">1,500<span style="font-size:18px">만</span></div>
+      <div class="num-label">사적연금 분리과세 한도<br>(연간 기준)</div>
+    </div>
+    <div style="text-align:center">
+      <div class="big-num">7.1</div>
+      <div class="num-label">외국납부세액공제<br>연금계좌 적용 시행일</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">🧱</span> 연금 세제의 핵심 원리 (납입→운용→수령)</div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
+      <div style="background:#101810;border:1px solid var(--accent2);border-radius:8px;padding:12px;text-align:center">
+        <div style="font-size:22px;font-weight:900;color:var(--accent)">E</div>
+        <div style="font-size:11px;color:var(--text2);margin-top:4px">납입 시<br>세액공제</div>
+      </div>
+      <div style="background:#101810;border:1px solid var(--border);border-radius:8px;padding:12px;text-align:center">
+        <div style="font-size:22px;font-weight:900;color:var(--text2)">E</div>
+        <div style="font-size:11px;color:var(--text2);margin-top:4px">운용 시<br>과세이연</div>
+      </div>
+      <div style="background:#1a1000;border:1px solid #3a2a10;border-radius:8px;padding:12px;text-align:center">
+        <div style="font-size:22px;font-weight:900;color:var(--gold)">T</div>
+        <div style="font-size:11px;color:var(--text2);margin-top:4px">수령 시<br>저율과세</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">🔢</span> 인출의 법칙 — 3단계 우선 순위</div>
+    <div class="flow">
+      <div class="flow-item">
+        <div style="display:flex;flex-direction:column;align-items:center">
+          <div class="flow-num">1</div>
+          <div style="width:2px;height:24px;background:var(--border);margin:4px 0"></div>
+        </div>
+        <div class="flow-body" style="margin-bottom:0">
+          <h3>세액공제를 받지 않은 원금</h3>
+          <p>처음 꺼낼 재원. 언제 인출해도 세금이 없습니다.</p>
+          <span class="tax-tag">세율 0% — 비과세</span>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div style="display:flex;flex-direction:column;align-items:center">
+          <div class="flow-num">2</div>
+          <div style="width:2px;height:24px;background:var(--border);margin:4px 0"></div>
+        </div>
+        <div class="flow-body" style="margin-bottom:0">
+          <h3>퇴직금 (이연퇴직소득)</h3>
+          <p>21년 이상 수령 시 퇴직소득세 50% 감면 (2026 신설). 오래 둘수록 유리.</p>
+          <span class="tax-tag">퇴직소득세 — 30~50% 감면</span>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div style="display:flex;flex-direction:column;align-items:center">
+          <div class="flow-num warn">3</div>
+        </div>
+        <div class="flow-body" style="margin-bottom:0">
+          <h3>세액공제 받은 원금 + 운용 수익</h3>
+          <p>1,500만 원 한도 안에서만 꺼내면 3.3~5.5% 저율과세. 초과 시 선택 필요.</p>
+          <span class="tax-tag orange">연금소득세 — 한도 관리 필수</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="link-area">
+    <a href="https://youtube.com/channel/UCAGQIQKaCIjlEOoFVuim4kw?si=pODLoxXqpqHf9F3b" target="_blank" class="link-btn yt">▶ 유튜브에서 보기</a>
+    <a href="https://blog.naver.com/nohu_nachimban" target="_blank" class="link-btn blog">📝 블로그 자세히 보기</a>
+  </div>
+</div>
+
+<!-- ② 재원 비교 -->
+<div id="tab-compare" class="tab-panel">
+  <div class="section-head">내 연금 속 돈의 '이름표'</div>
+  <div class="section-sub">같은 연금 계좌 안에도 세금이 다른 네 가지 재원이 섞여 있습니다.</div>
+
+  <table class="compare-table">
+    <thead>
+      <tr>
+        <th>구분</th>
+        <th>재원 종류</th>
+        <th>인출 시 세금</th>
+        <th>1,500만 원 카운트</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>① 비과세</td>
+        <td>세액공제 받지 않은 원금</td>
+        <td class="em">없음 (0%)</td>
+        <td class="em">제외</td>
+      </tr>
+      <tr>
+        <td>② 퇴직금</td>
+        <td>이연퇴직소득 (퇴직금 이전분)</td>
+        <td>퇴직소득세<br>(30~50% 감면)</td>
+        <td class="em">제외</td>
+      </tr>
+      <tr>
+        <td>③ 공제 원금</td>
+        <td>세액공제 받은 납입 원금</td>
+        <td class="warn-text">연금소득세<br>(3.3~5.5%)</td>
+        <td class="warn-text">포함 ▲</td>
+      </tr>
+      <tr>
+        <td>④ 운용 수익</td>
+        <td>이자·배당·매매 차익</td>
+        <td class="warn-text">연금소득세<br>(3.3~5.5%)</td>
+        <td class="warn-text">포함 ▲</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">🏦</span> 계좌 2개 분산 전략</div>
+    <div class="info-row">
+      <div class="info-box">
+        <div class="label">계좌 A — 인출·생활비</div>
+        <div class="value" style="font-size:13px;font-weight:400;color:var(--text2)">연금 개시 상태<br>비과세 재원 중심으로 인출<br>당장의 생활비 확보</div>
+      </div>
+      <div class="info-box" style="border-color:var(--accent2)">
+        <div class="label" style="color:var(--accent)">계좌 B — 운용 유지</div>
+        <div class="value" style="font-size:13px;font-weight:400;color:var(--text2)">과세이연 상태 유지<br>복리 효과 극대화<br>과세 재원의 인출 시기 분산</div>
+      </div>
+    </div>
+    <p style="font-size:12px;color:var(--text3)">한 계좌에 몰아두기보다 2개 이상으로 나누면 연간 1,500만 원 한도 관리가 비약적으로 쉬워집니다.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">🔗</span> 개인종합자산관리계좌 → 개인형 퇴직연금 연결 전략</div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center">
+      <div style="background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:12px">
+        <div style="font-size:18px;font-weight:900;color:var(--text)">900만 원</div>
+        <div style="font-size:11px;color:var(--text2);margin-top:4px">기본 세액공제 한도<br>(2026년 기준)</div>
+      </div>
+      <div style="background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:12px;display:flex;align-items:center;justify-content:center;font-size:20px;color:var(--accent)">＋</div>
+      <div style="background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:12px">
+        <div style="font-size:18px;font-weight:900;color:var(--text)">300만 원</div>
+        <div style="font-size:11px;color:var(--text2);margin-top:4px">개인종합자산관리계좌 전환<br>추가 한도 (10%, 최대)</div>
+      </div>
+    </div>
+    <div style="background:#1a2510;border:1px solid var(--accent2);border-radius:8px;padding:12px;text-align:center;margin-top:10px">
+      <div style="font-size:20px;font-weight:900;color:var(--accent)">= 1,200만 원</div>
+      <div style="font-size:12px;color:var(--text2);margin-top:4px">만기 후 60일 이내 연금 계좌 전환 시 적용</div>
+    </div>
+  </div>
+</div>
+
+<!-- ③ 절세 전략 -->
+<div id="tab-tax" class="tab-panel">
+  <div class="section-head">세금을 줄이는 네 가지 전략</div>
+  <div class="section-sub">연령별 세율 구조와 퇴직금 장기 수령 혜택을 함께 활용하세요.</div>
+
+  <span class="tag">연령별 세율</span>
+  <div class="age-grid">
+    <div class="age-card">
+      <div class="rate">5.5%</div>
+      <div class="age-range">만 55~70세 미만</div>
+      <div class="period">초기 수령기</div>
+    </div>
+    <div class="age-card">
+      <div class="rate">4.4%</div>
+      <div class="age-range">만 70~80세 미만</div>
+      <div class="period">중기 수령기</div>
+    </div>
+    <div class="age-card" style="border-color:var(--accent2)">
+      <div class="rate">3.3%</div>
+      <div class="age-range">만 80세 이상</div>
+      <div class="period">후기 수령기</div>
+    </div>
+  </div>
+  <div class="card" style="margin-bottom:14px">
+    <p style="font-size:13px;color:var(--text2)">💡 소득이 있는 시기에는 수령을 늦추고, 고령이 된 뒤 낮은 세율을 적용받는 것이 세금 절감의 핵심입니다.</p>
+  </div>
+
+  <span class="tag gold">퇴직금 장기 수령 감면</span>
+  <div class="card">
+    <div class="card-title"><span class="icon">⏳</span> 오래 받을수록 세금이 줄어듭니다</div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
+      <div style="background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:12px;text-align:center">
+        <div style="font-size:11px;color:var(--text3)">1~10년 차</div>
+        <div style="font-size:20px;font-weight:900;color:var(--text);margin:6px 0">30%</div>
+        <div style="font-size:11px;color:var(--text2)">감면</div>
+      </div>
+      <div style="background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:12px;text-align:center">
+        <div style="font-size:11px;color:var(--text3)">11~20년 차</div>
+        <div style="font-size:20px;font-weight:900;color:var(--text);margin:6px 0">40%</div>
+        <div style="font-size:11px;color:var(--text2)">감면</div>
+      </div>
+      <div style="background:#1a2510;border:1px solid var(--accent2);border-radius:8px;padding:12px;text-align:center">
+        <div style="font-size:11px;color:var(--accent)">21년 차 이상</div>
+        <div style="font-size:20px;font-weight:900;color:var(--accent);margin:6px 0">50%</div>
+        <div style="font-size:11px;color:var(--accent)">감면 🎯</div>
+      </div>
+    </div>
+    <p style="font-size:12px;color:var(--text3);margin-top:10px">* 2026년 신설. 21년 차 이상 수령 시 퇴직소득세가 절반으로 줄어듭니다.</p>
+  </div>
+
+  <span class="tag">1,500만 원 초과 시 선택</span>
+  <div class="info-row">
+    <div class="info-box">
+      <div class="label">종합과세 (6~45%)</div>
+      <div style="font-size:13px;color:var(--text2);margin-top:6px">다른 소득이 없거나 적은 경우 유리. 과세표준이 낮으면 실제 세율이 낮을 수 있음</div>
+    </div>
+    <div class="info-box" style="border-color:var(--accent2)">
+      <div class="label" style="color:var(--accent)">분리과세 (16.5%)</div>
+      <div style="font-size:13px;color:var(--text2);margin-top:6px">금융소득이 많거나 고소득자라면 확정세율 16.5%로 분리 과세가 유리</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">🌐</span> 해외 상장지수펀드 이중과세 해결 (2026.7.1 시행)</div>
+    <div class="pill-grid">
+      <div class="pill-item" style="border-color:#3a1a0a">
+        <div class="p-label">기존 문제</div>
+        <div class="p-value warn">이중과세 발생</div>
+        <div style="font-size:12px;color:var(--text2);margin-top:6px">해외에서 낸 세금 + 국내 연금소득세 중복</div>
+      </div>
+      <div class="pill-item" style="border-color:var(--accent2)">
+        <div class="p-label">2026년 해결</div>
+        <div class="p-value accent">외국납부세액공제 적용</div>
+        <div style="font-size:12px;color:var(--text2);margin-top:6px">2026년 7월 1일 이후 인출분부터 연금 계좌에도 적용</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">🏥</span> 건강보험료 — 사적연금은 아직 안전</div>
+    <table class="compare-table">
+      <thead>
+        <tr><th>구분</th><th>공적연금 (국민연금 등)</th><th>사적연금 (개인형 퇴직연금·연금저축)</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>소득 인정 비율</td>
+          <td>수령액의 50%</td>
+          <td class="em">현재 0%</td>
+        </tr>
+        <tr>
+          <td>피부양자 영향</td>
+          <td>자격 박탈 위험 존재</td>
+          <td class="em">완전 배제 (안전)</td>
+        </tr>
+        <tr>
+          <td>건보료 부과</td>
+          <td>포함됨</td>
+          <td class="em">포함 안 됨</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ④ 세금 계산기 -->
+<div id="tab-calc" class="tab-panel">
+  <div class="section-head">연금소득세 계산기</div>
+  <div class="section-sub">올해 사적연금 수령 계획을 입력하면 예상 세금을 계산해 드립니다.</div>
+
+  <div class="card">
+    <div class="calc-group">
+      <div class="calc-label">현재 연령</div>
+      <select class="calc-select" id="ageGroup">
+        <option value="5.5">만 55세 ~ 70세 미만 (세율 5.5%)</option>
+        <option value="4.4">만 70세 ~ 80세 미만 (세율 4.4%)</option>
+        <option value="3.3">만 80세 이상 (세율 3.3%)</option>
+      </select>
+    </div>
+    <div class="calc-group">
+      <div class="calc-label">올해 사적연금 예정 수령액 (세액공제 원금 + 운용 수익 합산, 만 원)</div>
+      <input class="calc-input" type="number" id="pensionAmount" placeholder="예: 1200 (= 1,200만 원)" min="0">
+    </div>
+    <div class="calc-group">
+      <div class="calc-label">1,500만 원 초과 시 선택할 과세 방식</div>
+      <select class="calc-select" id="taxMethod">
+        <option value="separate">분리과세 (16.5% 선택)</option>
+        <option value="total">종합과세 (소득세율 6% 적용 예시)</option>
+      </select>
+    </div>
+    <button class="calc-btn" onclick="calcPension()">세금 계산하기</button>
+
+    <div class="calc-result" id="calcResult">
+      <div class="result-row">
+        <span class="r-label">수령 예정액</span>
+        <span class="r-value" id="r-total">—</span>
+      </div>
+      <div class="result-row">
+        <span class="r-label">1,500만 원 이내 과세액</span>
+        <span class="r-value" id="r-under">—</span>
+      </div>
+      <div class="result-row">
+        <span class="r-label">1,500만 원 초과액</span>
+        <span class="r-value warn" id="r-over">—</span>
+      </div>
+      <div class="result-row">
+        <span class="r-label">적용 세율 (한도 내)</span>
+        <span class="r-value" id="r-rate">—</span>
+      </div>
+      <div class="result-row">
+        <span class="r-label">예상 납부 세금</span>
+        <span class="r-value big" id="r-tax">—</span>
+      </div>
+      <div class="result-row" id="r-advice-row">
+        <span class="r-label">💡 절세 조언</span>
+        <span class="r-value" id="r-advice" style="font-size:13px;text-align:right;max-width:65%">—</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">📅</span> 개인형 퇴직연금 수령 연차별 감면 확인</div>
+    <div class="calc-group" style="margin-bottom:10px">
+      <div class="calc-label">개인형 퇴직연금 계좌에서 수령 시작 연도까지의 경과 연수</div>
+      <input class="calc-input" type="number" id="retireYears" placeholder="예: 15 (= 15년 경과)" min="1" max="50">
+    </div>
+    <button class="calc-btn" onclick="calcRetire()">감면율 확인</button>
+    <div class="calc-result" id="retireResult">
+      <div class="result-row">
+        <span class="r-label">경과 연수</span>
+        <span class="r-value" id="rr-years">—</span>
+      </div>
+      <div class="result-row">
+        <span class="r-label">퇴직소득세 감면율</span>
+        <span class="r-value big" id="rr-rate">—</span>
+      </div>
+      <div class="result-row">
+        <span class="r-label">절세 조언</span>
+        <span class="r-value" id="rr-advice" style="font-size:13px;text-align:right;max-width:65%">—</span>
+      </div>
+    </div>
+  </div>
+
+  <p style="font-size:11px;color:var(--text3);margin-top:8px">※ 이 계산기는 이해를 돕기 위한 간단한 예시입니다. 실제 세금은 소득 구성, 공제 항목 등에 따라 다를 수 있습니다. 정확한 세무 상담은 전문가에게 문의하세요.</p>
+</div>
+
+<!-- ⑤ 주의 사항 -->
+<div id="tab-warn" class="tab-panel">
+  <div class="section-head">이것만은 반드시 피하세요</div>
+  <div class="section-sub">작은 실수가 수백만 원의 세금 차이를 만듭니다.</div>
+
+  <div class="warn-box">
+    <div class="warn-title">🚫 절대 누르면 안 되는 '해지' 버튼</div>
+    <p style="margin-bottom:8px">임의 해지 시 기타소득세 <strong style="color:var(--warn2)">16.5% 폭탄</strong>이 부과됩니다. 그동안 받은 세액공제와 과세이연 혜택을 전부 토해내야 하는 최악의 선택입니다.</p>
+    <p style="font-weight:700;color:var(--warn2);margin-bottom:8px">→ 대안을 먼저 확인하세요</p>
+    <ul>
+      <li><strong>대안 1.</strong> 연금 계좌 담보 대출 — 계좌 유지 + 절세 혜택 유지 채로 단기 자금 융통</li>
+      <li><strong>대안 2.</strong> 법정 부득이한 사유 확인 — 질병·요양 등 특정 사유 인정 시 저율과세(3.3~5.5%)로 인출 가능</li>
+    </ul>
+  </div>
+
+  <div class="warn-box">
+    <div class="warn-title">⚠️ 1,500만 원 한도 계산, 헷갈리면 위험합니다</div>
+    <ul>
+      <li>국민연금 등 공적연금 → <strong style="color:var(--accent)">한도 합산 제외</strong></li>
+      <li>이연퇴직소득(퇴직금) → <strong style="color:var(--accent)">한도 합산 제외</strong></li>
+      <li>세액공제 받은 원금 + 운용 수익 → <strong style="color:var(--warn2)">한도 합산 포함 ▲</strong></li>
+    </ul>
+  </div>
+
+  <div class="warn-box">
+    <div class="warn-title">⚠️ 2026년 지방소득세 별도 신고 — 가산세 20% 주의</div>
+    <p>2026년부터 지방소득세를 별도로 신고해야 합니다. 누락 시 가산세 20%가 부과됩니다. 5월 종합소득세 신고 시 반드시 함께 확인하세요.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">📋</span> 5월 종합소득세 신고 체크리스트</div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div style="background:var(--bg3);border-radius:8px;padding:12px;font-size:13px;color:var(--text2)">
+        ✅ <strong style="color:var(--text)">누락된 납입액 소급 적용</strong> — 연말정산 시 놓친 납입액이 있다면 5월 신고로 환급 가능
+      </div>
+      <div style="background:var(--bg3);border-radius:8px;padding:12px;font-size:13px;color:var(--text2)">
+        ✅ <strong style="color:var(--text)">1,500만 원 초과 시 과세 방식 선택</strong> — 종합과세(6~45%) vs 16.5% 분리과세 중 유리한 방식 전략적 선택
+      </div>
+      <div style="background:#1a0f0a;border:1px solid var(--warn);border-radius:8px;padding:12px;font-size:13px;color:var(--text2)">
+        ⚠️ <strong style="color:var(--warn2)">지방소득세 별도 신고 (2026 주의)</strong> — 별도 신고 누락 시 가산세 20% 부과
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">📈</span> 전후후박형 인출 설계 — 생애주기별 전략</div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div style="display:flex;gap:12px;align-items:flex-start">
+        <div style="background:var(--accent);color:#0d0f0e;font-weight:900;font-size:12px;padding:4px 10px;border-radius:20px;white-space:nowrap;flex-shrink:0">60대 활동기</div>
+        <div style="font-size:13px;color:var(--text2)">여행·취미 등 활동량이 최고조. 1,500만 원 한도 안에서 충분히 확보.</div>
+      </div>
+      <div style="display:flex;gap:12px;align-items:flex-start">
+        <div style="background:#3a4a2a;color:#a8d060;font-weight:900;font-size:12px;padding:4px 10px;border-radius:20px;white-space:nowrap;flex-shrink:0">70대 전환기</div>
+        <div style="font-size:13px;color:var(--text2)">소비 패턴 안정화. 수령액 점진적 축소. 세율도 4.4%로 낮아짐.</div>
+      </div>
+      <div style="display:flex;gap:12px;align-items:flex-start">
+        <div style="background:#2a3020;color:#8a9870;font-weight:900;font-size:12px;padding:4px 10px;border-radius:20px;white-space:nowrap;flex-shrink:0">80대 안정기</div>
+        <div style="font-size:13px;color:var(--text2)">기본 생활비·의료비 중심. 세율 3.3%, 장수 리스크에 대비한 최소 수령.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ⑥ 실천 체크리스트 -->
+<div id="tab-checklist" class="tab-panel">
+  <div class="section-head">연금 인출 실천 체크리스트</div>
+  <div class="section-sub">항목을 클릭하여 완료 여부를 체크하세요.</div>
+
+  <div class="progress-wrap">
+    <div class="progress-bar" id="progressBar" style="width:0%"></div>
+  </div>
+  <div class="progress-label" id="progressLabel"><span>0</span> / 9 완료</div>
+
+  <div id="checklist">
+    <div class="checklist-item" onclick="toggleCheck(this)">
+      <div class="check-box">✓</div>
+      <div class="check-text">
+        <h4>내 연금 계좌 속 재원 4가지 확인</h4>
+        <p>비과세 원금 / 이연퇴직소득 / 세액공제 원금 / 운용 수익 각각 얼마인지 파악</p>
+      </div>
+    </div>
+    <div class="checklist-item" onclick="toggleCheck(this)">
+      <div class="check-box">✓</div>
+      <div class="check-text">
+        <h4>올해 사적연금 수령 예정액 합산 확인</h4>
+        <p>세액공제 원금 + 운용 수익 합산액이 1,500만 원을 넘지 않는지 점검</p>
+      </div>
+    </div>
+    <div class="checklist-item" onclick="toggleCheck(this)">
+      <div class="check-box">✓</div>
+      <div class="check-text">
+        <h4>비과세 원금을 가장 먼저 인출하는 순서 설계</h4>
+        <p>세금이 없는 재원부터 꺼내는 인출 우선순위 계획 수립</p>
+      </div>
+    </div>
+    <div class="checklist-item" onclick="toggleCheck(this)">
+      <div class="check-box">✓</div>
+      <div class="check-text">
+        <h4>개인형 퇴직연금 수령 경과 연수 확인</h4>
+        <p>퇴직금 이전 후 몇 년이 지났는지 확인 — 21년 이상이면 50% 감면 적용 가능</p>
+      </div>
+    </div>
+    <div class="checklist-item" onclick="toggleCheck(this)">
+      <div class="check-box">✓</div>
+      <div class="check-text">
+        <h4>연금 계좌 2개 분산 관리 여부 점검</h4>
+        <p>계좌 A(인출 전용)와 계좌 B(운용 유지)로 나눠 관리 중인지 확인</p>
+      </div>
+    </div>
+    <div class="checklist-item" onclick="toggleCheck(this)">
+      <div class="check-box">✓</div>
+      <div class="check-text">
+        <h4>개인종합자산관리계좌 만기 자금 연금 계좌 전환 계획</h4>
+        <p>만기 후 60일 이내 전환 시 최대 300만 원 추가 세액공제 혜택 확인</p>
+      </div>
+    </div>
+    <div class="checklist-item" onclick="toggleCheck(this)">
+      <div class="check-box">✓</div>
+      <div class="check-text">
+        <h4>해외 상장지수펀드 투자자라면 외국납부세액공제 확인</h4>
+        <p>2026년 7월 1일 이후 인출분부터 연금 계좌에 외국납부세액공제 적용</p>
+      </div>
+    </div>
+    <div class="checklist-item" onclick="toggleCheck(this)">
+      <div class="check-box">✓</div>
+      <div class="check-text">
+        <h4>5월 종합소득세 신고 시 지방소득세 별도 신고</h4>
+        <p>2026년부터 지방소득세 별도 신고 누락 시 가산세 20% — 반드시 확인</p>
+      </div>
+    </div>
+    <div class="checklist-item" onclick="toggleCheck(this)">
+      <div class="check-box">✓</div>
+      <div class="check-text">
+        <h4>생애주기별 인출 설계 (전후후박형) 수립</h4>
+        <p>60대 충분히 활용 → 70대 축소 → 80대 최소화, 나만의 연금 인출 지도 완성</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="link-area">
+    <a href="https://youtube.com/channel/UCAGQIQKaCIjlEOoFVuim4kw?si=pODLoxXqpqHf9F3b" target="_blank" class="link-btn yt">▶ 유튜브에서 보기</a>
+    <a href="https://blog.naver.com/nohu_nachimban" target="_blank" class="link-btn blog">📝 블로그 자세히 보기</a>
+  </div>
+</div>
+
+</div><!-- /content -->
+
+<footer>
+  ※ 이 자료는 일반적인 정보 제공 목적으로 제작되었습니다. 개인별 세금은 소득 구성, 공제 항목 등에 따라 다를 수 있으므로 중요한 의사결정 전에는 반드시 세무 전문가와 상담하시기 바랍니다.<br>
+  © 2026 노후나침반 (Retirement Compass)
+</footer>
+
+<script>
+function switchTab(id, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+
+function calcPension() {
+  const amount = parseFloat(document.getElementById('pensionAmount').value);
+  const rate = parseFloat(document.getElementById('ageGroup').value);
+  const method = document.getElementById('taxMethod').value;
+
+  if (!amount || amount <= 0) { alert('수령액을 입력해 주세요.'); return; }
+
+  const limit = 1500;
+  const underLimit = Math.min(amount, limit);
+  const overLimit = Math.max(0, amount - limit);
+  const taxUnder = underLimit * (rate / 100);
+
+  let taxOver = 0;
+  let overRateText = '';
+  if (overLimit > 0) {
+    if (method === 'separate') {
+      taxOver = overLimit * 0.165;
+      overRateText = '(16.5% 분리과세 적용)';
+    } else {
+      taxOver = overLimit * 0.066; // 6% + 지방소득세 10%
+      overRateText = '(종합과세 6% 예시 + 지방소득세)';
+    }
+  }
+  const totalTax = taxUnder + taxOver;
+
+  const el = document.getElementById('calcResult');
+  el.classList.add('show');
+  document.getElementById('r-total').textContent = amount.toLocaleString() + '만 원';
+  document.getElementById('r-under').textContent = underLimit.toLocaleString() + '만 원';
+  document.getElementById('r-over').textContent = overLimit > 0 ? overLimit.toLocaleString() + '만 원 ' + overRateText : '없음';
+  document.getElementById('r-rate').textContent = rate + '% (연령 기준)';
+  document.getElementById('r-tax').textContent = '약 ' + Math.round(totalTax).toLocaleString() + '만 원';
+
+  let advice = '';
+  if (amount <= limit) {
+    advice = '👍 1,500만 원 한도 안에 있습니다. 저율과세 구간을 잘 지키고 있습니다.';
+  } else {
+    advice = '⚠️ 한도를 초과했습니다. 일부 수령을 내년으로 분산하거나, 종합과세 vs 분리과세 중 유리한 방식을 전문가와 상담하세요.';
+  }
+  document.getElementById('r-advice').textContent = advice;
+}
+
+function calcRetire() {
+  const years = parseInt(document.getElementById('retireYears').value);
+  if (!years || years < 1) { alert('경과 연수를 입력해 주세요.'); return; }
+
+  let rate, advice;
+  if (years <= 10) {
+    rate = '30%';
+    advice = '11년 이상 수령하면 감면율이 40%로 높아집니다. 가능하다면 수령 기간을 늘려보세요.';
+  } else if (years <= 20) {
+    rate = '40%';
+    advice = '21년 이상 수령하면 감면율이 50%로 더 높아집니다 (2026 신설). 조금 더 기다리면 큰 혜택이 생깁니다!';
+  } else {
+    rate = '50% 🎯 (최대 혜택)';
+    advice = '2026년 신설된 최대 혜택 구간입니다. 퇴직소득세가 절반으로 줄어드는 최적 조건입니다.';
+  }
+
+  const el = document.getElementById('retireResult');
+  el.classList.add('show');
+  document.getElementById('rr-years').textContent = years + '년';
+  document.getElementById('rr-rate').textContent = rate;
+  document.getElementById('rr-advice').textContent = advice;
+}
+
+function toggleCheck(item) {
+  item.classList.toggle('checked');
+  const total = document.querySelectorAll('.checklist-item').length;
+  const done = document.querySelectorAll('.checklist-item.checked').length;
+  const pct = Math.round((done / total) * 100);
+  document.getElementById('progressBar').style.width = pct + '%';
+  document.getElementById('progressLabel').innerHTML = '<span>' + done + '</span> / ' + total + ' 완료';
+}
+</script>
+</body>
+</html>
